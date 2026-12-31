@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Pipo et le volcan</title>
+<meta name="claude:search" content="Petit jeu de plateforme en 3D, jouable au clavier ou au doigt. On dirige Pipo, un enfant ninja en kimono orange : il court, saute, fait des saltos et lance des kaméhaméhas contre des crocodiles et des gobelins, autour d'un volcan entouré de lave, sur la plage d'une île pleine de crabes, dans la jungle d'Amazonie jusqu'à un temple, sous la mer parmi les requins, puis dans le ciel jusqu'au palais des nuages. Son coup de poing fait trembler la terre, et il se transforme en dragon qui vole et crache des flammes. 3D platformer browser game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="vue" tabindex="0" aria-label="Le jeu en 3D"></canvas>
+
+<div id="hud" hidden>
+  <div id="vies" role="img" aria-label="Vies"></div>
+  <div id="score"><svg id="icone" viewBox="0 0 20 26" aria-hidden="true"></svg><b id="nb">0</b><span id="tot"></span></div>
+  <div id="dragon"><span id="dragonT">…</span></div>
+  <button id="son" type="button" aria-pressed="true">Son : oui</button>
+  <button id="niveauxB" type="button">Niveaux</button>
+  <button id="pauseB" type="button">Pause</button>
+</div>
+<p id="mot" role="status"></p>
+<div id="touches" hidden>
+  <span><kbd>← ↑ ↓ →</kbd> ou <kbd>ZQSD</kbd> bouger</span><span class="s"><kbd>Espace</kbd> sauter</span><span class="s"><kbd>Espace</kbd> encore : salto</span><span class="e"><kbd>Espace</kbd> garde appuyé : monter</span><span><kbd>E</kbd> kaméhaméha</span><span><kbd>R</kbd> coup de poing</span><span><kbd>G</kbd> glace</span><span><kbd>T</kbd> dragon</span><span><kbd>N</kbd> niveaux</span><span class="d"><kbd>Espace</kbd> garde appuyé : voler</span><span class="d"><kbd>E</kbd> garde appuyé : flammes</span>
+</div>
+<div id="doigts" hidden>
+  <div id="stick"><i></i></div>
+  <button id="bD" type="button">Dragon</button><button id="bG" type="button">Glace</button><button id="bP" type="button">Poing</button><button id="bK" type="button">Kamé</button><button id="bS" type="button">Saut</button>
+</div>
+<div id="voile"></div>
+
+<section id="titre">
+  <h1>Pipo et le volcan</h1>
+  <p id="intro">Aide Pipo à traverser le volcan, la plage, l’Amazonie, la mer et le ciel ! Attrape l’étoile à la fin de chaque niveau.</p>
+  <div class="choix"><button id="jouer" class="gros" type="button" disabled>Pipo arrive…</button><button id="jouer2" class="gros mer" type="button" disabled>2. La plage</button><button id="jouer3" class="gros foret" type="button" disabled>3. L’Amazonie</button><button id="jouer4" class="gros abysse" type="button" disabled>4. Sous la mer</button><button id="jouer5" class="gros nuees" type="button" disabled>5. Le ciel</button></div>
+  <dl id="aide">
+    <div><dt>Bouger</dt><dd><kbd>← ↑ ↓ →</kbd> ou <kbd>ZQSD</kbd></dd></div>
+    <div><dt>Sauter</dt><dd><kbd>Espace</kbd></dd></div>
+    <div><dt>Salto</dt><dd><kbd>Espace</kbd> en l’air</dd></div>
+    <div><dt>Kaméhaméha</dt><dd><kbd>E</kbd></dd></div>
+    <div><dt>Tremblement de terre</dt><dd><kbd>R</kbd></dd></div>
+    <div><dt>Geler les ennemis</dt><dd><kbd>G</kbd></dd></div>
+    <div><dt>Devenir un dragon</dt><dd><kbd>T</kbd></dd></div>
+  </dl>
+</section>
+<section id="pause" hidden><h2>Pause</h2><button id="reprendre" class="gros" type="button">Continuer</button><button id="recom" type="button">Recommencer au début</button><button id="niveaux" type="button">Choisir un niveau</button></section>
+<section id="choix" hidden><h2>Choisis ton niveau</h2><div class="choix"><button class="gros" type="button" data-n="volcan">1. Le volcan</button><button class="gros mer" type="button" data-n="plage">2. La plage</button><button class="gros foret" type="button" data-n="jungle">3. L’Amazonie</button><button class="gros abysse" type="button" data-n="ocean">4. Sous la mer</button><button class="gros nuees" type="button" data-n="nuees">5. Le ciel</button></div><button id="retour" type="button"></button></section>
+<section id="fin" hidden><svg class="etoile" viewBox="-11 -11 22 22" aria-hidden="true"><path d="M0-9.5 2.8-3.4 9.4-2.7 4.5 1.8 5.8 8.3 0 5-5.8 8.3-4.5 1.8-9.4-2.7-2.8-3.4Z"/></svg><h2>Tu as gagné !</h2><p id="bilan"></p><p id="annonce"></p><button id="suite" class="gros" type="button"></button><button id="encore" type="button">Rejouer ce niveau</button><button id="niveaux2" type="button">Choisir un niveau</button></section>
+<script type="module" src="jeu.js"></script>
+</body></html>
